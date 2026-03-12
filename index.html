@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PD Tracker - Professional Development for Support Teams</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Roboto:wght@700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/>
+                    <path d="M16 8L20 16L16 24L12 16L16 8Z" fill="currentColor"/>
+                </svg>
+                <h1>PD Tracker</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#" class="nav-link active" data-section="dashboard">
+                    <span class="icon">📊</span> Dashboard
+                </a></li>
+                <li><a href="#" class="nav-link" data-section="profile">
+                    <span class="icon">👤</span> My Profile
+                </a></li>
+                <li><a href="#" class="nav-link" data-section="goals">
+                    <span class="icon">🎯</span> My Goals
+                </a></li>
+                <li><a href="#" class="nav-link" data-section="coachy">
+                    <span class="icon">📋</span> Coachy Goals
+                </a></li>
+                <li><a href="#" class="nav-link" data-section="skills">
+                    <span class="icon">⚡</span> Skills
+                </a></li>
+                <li><a href="#" class="nav-link" data-section="learning">
+                    <span class="icon">📚</span> Learning Log
+                </a></li>
+                <li><a href="#" class="nav-link" data-section="playbook">
+                    <span class="icon">🧠</span> My Playbook
+                </a></li>
+                <li><a href="#" class="nav-link" data-section="explore">
+                    <span class="icon">💡</span> Explore Paths
+                </a></li>
+                <li><a href="#" class="nav-link" data-section="opportunities">
+                    <span class="icon">🚀</span> Opportunities
+                </a></li>
+                <li><a href="#" class="nav-link" data-section="progress">
+                    <span class="icon">📈</span> Progress
+                </a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <button class="manager-view-btn" id="managerViewToggle">
+                    <span class="icon">👥</span> Manager View
+                </button>
+                <div class="version-info">
+                    <p>v2.0 • Tier 2 Support Edition</p>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="welcome-message">
+                    <h2 id="welcomeText">Welcome back!</h2>
+                    <p id="subText">Let's continue your growth journey</p>
+                </div>
+                <div class="user-actions">
+                    <button class="icon-btn" id="importBtn" title="Import Data">
+                        <span>📤</span>
+                    </button>
+                    <button class="icon-btn" id="exportBtn" title="Export Progress">
+                        <span>📥</span>
+                    </button>
+                    <button class="icon-btn" id="helpBtn" title="Help & Guide">
+                        <span>❓</span>
+                    </button>
+                    <div class="user-profile-btn" id="userProfileBtn">
+                        <div class="avatar">A</div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="content-section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-info">
+                            <h3>Active Goals</h3>
+                            <p class="stat-number" id="activeGoalsCount">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-info">
+                            <h3>Completed</h3>
+                            <p class="stat-number" id="completedGoalsCount">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🔥</div>
+                        <div class="stat-info">
+                            <h3>Day Streak</h3>
+                            <p class="stat-number" id="streakCount">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-info">
+                            <h3>Progress</h3>
+                            <p class="stat-number" id="overallProgress">0%</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card recent-goals">
+                        <div class="card-header">
+                            <h3>Current Focus</h3>
+                            <button class="btn-link" onclick="navigateTo('goals')">View All →</button>
+                        </div>
+                        <div id="recentGoalsList" class="goals-list">
+                            <div class="empty-state">
+                                <p>No active goals yet. Start by creating your first goal!</p>
+                                <button class="btn btn-primary" onclick="navigateTo('goals')">Create Goal</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card suggested-paths">
+                        <div class="card-header">
+                            <h3>Suggested for You</h3>
+                        </div>
+                        <div id="suggestedPathsList" class="suggestions-list">
+                            <div class="empty-state">
+                                <p>Complete your profile to get personalized suggestions!</p>
+                                <button class="btn btn-secondary" onclick="navigateTo('profile')">Complete Profile</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card daily-tip-card">
+                    <div class="card-header">
+                        <h3>💡 Tip of the Day</h3>
+                    </div>
+                    <div id="dailyTipContainer"></div>
+                </div>
+
+                <div class="card quick-actions">
+                    <div class="card-header">
+                        <h3>Quick Actions</h3>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="action-btn" onclick="navigateTo('goals')">
+                            <span class="icon">➕</span>
+                            <span>Create New Goal</span>
+                        </button>
+                        <button class="action-btn" onclick="navigateTo('skills')">
+                            <span class="icon">⚡</span>
+                            <span>Assess Skills</span>
+                        </button>
+                        <button class="action-btn" onclick="navigateTo('learning')">
+                            <span class="icon">📚</span>
+                            <span>Log Learning</span>
+                        </button>
+                        <button class="action-btn" onclick="navigateTo('progress')">
+                            <span class="icon">📊</span>
+                            <span>Review Progress</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="profile" class="content-section">
+                <div class="section-header">
+                    <div>
+                        <h2>My Profile & Interests</h2>
+                        <p>Tell us about yourself to get personalized career path suggestions</p>
+                    </div>
+                </div>
+
+                <div class="card profile-form">
+                    <h3>About You</h3>
+                    <form id="profileForm">
+                        <div class="form-group">
+                            <label for="agentName">Your Name</label>
+                            <input type="text" id="agentName" placeholder="Enter your name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="currentRole">Current Role</label>
+                            <select id="currentRole" required>
+                                <option value="">Select your role</option>
+                                <option value="support-advisor">Support Advisor (Tier 1)</option>
+                                <option value="senior-advisor">Senior Support Advisor</option>
+                                <option value="ssa">SSA (Tier 2)</option>
+                                <option value="specialist">Support Specialist</option>
+                                <option value="lead">Support Lead</option>
+                                <option value="tms">TMS Analyst</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="timeAtShopify">Time at Shopify</label>
+                            <select id="timeAtShopify" required>
+                                <option value="">Select duration</option>
+                                <option value="0-6">0-6 months</option>
+                                <option value="6-12">6-12 months</option>
+                                <option value="1-2">1-2 years</option>
+                                <option value="2-3">2-3 years</option>
+                                <option value="3+">3+ years</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Areas of Expertise (Select all that apply)</label>
+                            <div class="checkbox-grid">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="expertise" value="payments"> Payments
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="expertise" value="plus"> Plus Support
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="expertise" value="pos"> POS
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="expertise" value="billing"> Billing
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="expertise" value="technical"> Technical/API
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="expertise" value="shipping"> Shipping/Fulfillment
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="expertise" value="markets"> Markets/International
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="expertise" value="apps"> Apps/Integrations
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>What excites you most? (Select top 3)</label>
+                            <div class="checkbox-grid">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="interests" value="problem-solving"> Problem Solving
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="interests" value="helping-people"> Helping People
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="interests" value="technical-learning"> Technical Learning
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="interests" value="mentoring"> Mentoring Others
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="interests" value="process-improvement"> Process Improvement
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="interests" value="data-analysis"> Data Analysis
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="interests" value="communication"> Communication
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="interests" value="leadership"> Leadership
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="interests" value="product"> Product Development
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="careerAspirations">Where do you see yourself in 1-2 years?</label>
+                            <textarea id="careerAspirations" rows="4" placeholder="Share your thoughts about your career direction..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="challenges">What challenges you most in your current role?</label>
+                            <textarea id="challenges" rows="3" placeholder="This helps us suggest relevant growth opportunities..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Generate Personalized Paths</button>
+                    </form>
+                </div>
+
+                <div id="generatedPathsContainer" class="card" style="display: none;">
+                    <div class="card-header">
+                        <h3>🎯 Your Personalized Career Paths</h3>
+                        <p class="subtitle">Based on your profile, here are suggested directions for your growth</p>
+                    </div>
+                    <div id="generatedPathsList" class="paths-list"></div>
+                </div>
+            </section>
+
+            <!-- Goals Section -->
+            <section id="goals" class="content-section">
+                <div class="section-header">
+                    <div>
+                        <h2>My Development Goals</h2>
+                        <p>Track your professional growth with milestones and checkpoints</p>
+                    </div>
+                    <button class="btn btn-primary" id="createGoalBtn">+ Create New Goal</button>
+                </div>
+
+                <div class="goal-categories">
+                    <button class="category-filter active" data-category="all">All Goals</button>
+                    <button class="category-filter" data-category="technical">Technical Skills</button>
+                    <button class="category-filter" data-category="soft-skills">Soft Skills</button>
+                    <button class="category-filter" data-category="product">Product Knowledge</button>
+                    <button class="category-filter" data-category="performance">Performance</button>
+                    <button class="category-filter" data-category="leadership">Leadership</button>
+                    <button class="category-filter" data-category="cross-functional">Cross-Functional</button>
+                </div>
+
+                <div id="goalsContainer" class="goals-container">
+                    <div class="empty-state">
+                        <div class="empty-icon">🎯</div>
+                        <h3>No goals yet</h3>
+                        <p>Create your first development goal to start tracking your progress!</p>
+                        <button class="btn btn-primary" id="createGoalBtnEmpty">Create Your First Goal</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Coachy Goals Section -->
+            <section id="coachy" class="content-section">
+                <div class="section-header">
+                    <div>
+                        <h2>Coachy Goals</h2>
+                        <p>Track manager-set goals from Coachy with tips and strategies to achieve them</p>
+                    </div>
+                    <button class="btn btn-primary" id="addCoachyGoalBtn">+ Add Coachy Goal</button>
+                </div>
+
+                <div class="coachy-info-banner">
+                    <div class="coachy-info-icon">📋</div>
+                    <div class="coachy-info-content">
+                        <h4>About Coachy Goals</h4>
+                        <p>These are goals set by your manager in Coachy. Add them here to track your progress and get personalized tips for achieving each metric.</p>
+                    </div>
+                </div>
+
+                <div class="coachy-stats-row" id="coachyStatsRow">
+                    <div class="coachy-stat-card">
+                        <span class="coachy-stat-value" id="coachyActiveCount">0</span>
+                        <span class="coachy-stat-label">Active Goals</span>
+                    </div>
+                    <div class="coachy-stat-card">
+                        <span class="coachy-stat-value" id="coachyOnTrackCount">0</span>
+                        <span class="coachy-stat-label">On Track</span>
+                    </div>
+                    <div class="coachy-stat-card">
+                        <span class="coachy-stat-value" id="coachyNeedsAttentionCount">0</span>
+                        <span class="coachy-stat-label">Needs Attention</span>
+                    </div>
+                    <div class="coachy-stat-card">
+                        <span class="coachy-stat-value" id="coachyCompletedCount">0</span>
+                        <span class="coachy-stat-label">Achieved</span>
+                    </div>
+                </div>
+
+                <div id="coachyGoalsContainer" class="coachy-goals-container">
+                    <div class="empty-state">
+                        <div class="empty-icon">📋</div>
+                        <h3>No Coachy goals yet</h3>
+                        <p>Add goals from your manager's Coachy report to track your progress and get personalized tips!</p>
+                        <button class="btn btn-primary" onclick="app.openCoachyGoalModal()">Add Your First Coachy Goal</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Skills Section -->
+            <section id="skills" class="content-section">
+                <div class="section-header">
+                    <div>
+                        <h2>Skills Assessment</h2>
+                        <p>Track and develop your Tier 2 support competencies</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Your Skill Overview</h3>
+                    </div>
+                    <div id="skillsSummary"></div>
+                </div>
+
+                <div id="skillsContainer" class="skills-section"></div>
+            </section>
+
+            <!-- Learning Log Section -->
+            <section id="learning" class="content-section">
+                <div class="section-header">
+                    <div>
+                        <h2>Learning Log</h2>
+                        <p>Track courses, certifications, and learning activities</p>
+                    </div>
+                    <button class="btn btn-primary" id="addLearningBtn">+ Add Entry</button>
+                </div>
+
+                <div id="learningContainer" class="learning-section">
+                    <div class="empty-state">
+                        <div class="empty-icon">📚</div>
+                        <h3>No learning entries yet</h3>
+                        <p>Track courses, certifications, articles, and other learning activities!</p>
+                        <button class="btn btn-primary" onclick="app.openLearningModal()">Add Learning Entry</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Playbook Section -->
+            <section id="playbook" class="content-section">
+                <div class="section-header">
+                    <div>
+                        <h2>My Playbook</h2>
+                        <p>Your personal knowledge vault - quick references, solutions, and escalation learnings</p>
+                    </div>
+                    <button class="btn btn-primary" id="addPlaybookEntryBtn">+ Add Entry</button>
+                </div>
+
+                <div class="playbook-toolbar">
+                    <div class="playbook-search">
+                        <input type="text" id="playbookSearch" placeholder="Search your playbook..." class="playbook-search-input">
+                    </div>
+                    <div class="playbook-filters">
+                        <button class="playbook-filter active" data-filter="all">All</button>
+                        <button class="playbook-filter" data-filter="quick-ref">Quick Reference</button>
+                        <button class="playbook-filter" data-filter="escalation">Escalation Log</button>
+                    </div>
+                </div>
+
+                <div class="playbook-stats-row">
+                    <div class="playbook-stat">
+                        <span class="playbook-stat-icon">📝</span>
+                        <div class="playbook-stat-info">
+                            <span class="playbook-stat-value" id="playbookTotalCount">0</span>
+                            <span class="playbook-stat-label">Total Entries</span>
+                        </div>
+                    </div>
+                    <div class="playbook-stat">
+                        <span class="playbook-stat-icon">⚡</span>
+                        <div class="playbook-stat-info">
+                            <span class="playbook-stat-value" id="playbookQuickRefCount">0</span>
+                            <span class="playbook-stat-label">Quick References</span>
+                        </div>
+                    </div>
+                    <div class="playbook-stat">
+                        <span class="playbook-stat-icon">🎓</span>
+                        <div class="playbook-stat-info">
+                            <span class="playbook-stat-value" id="playbookEscalationCount">0</span>
+                            <span class="playbook-stat-label">Escalation Learnings</span>
+                        </div>
+                    </div>
+                    <div class="playbook-stat">
+                        <span class="playbook-stat-icon">🏷️</span>
+                        <div class="playbook-stat-info">
+                            <span class="playbook-stat-value" id="playbookTagsCount">0</span>
+                            <span class="playbook-stat-label">Topics Tagged</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="playbook-tags-cloud" id="playbookTagsCloud"></div>
+
+                <div id="playbookContainer" class="playbook-entries">
+                    <div class="empty-state">
+                        <div class="empty-icon">🧠</div>
+                        <h3>Your playbook is empty</h3>
+                        <p>Start building your personal knowledge vault! Add quick reference notes for tricky scenarios or log escalations to track your learnings.</p>
+                        <div class="empty-state-buttons">
+                            <button class="btn btn-primary" onclick="app.openPlaybookModal('quick-ref')">Add Quick Reference</button>
+                            <button class="btn btn-secondary" onclick="app.openPlaybookModal('escalation')">Log Escalation</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Explore Paths Section -->
+            <section id="explore" class="content-section">
+                <div class="section-header">
+                    <div>
+                        <h2>Explore Career Paths</h2>
+                        <p>Discover potential career directions within Shopify Support and beyond</p>
+                    </div>
+                </div>
+
+                <div class="paths-grid" id="pathsGrid"></div>
+            </section>
+
+            <!-- Opportunities Section -->
+            <section id="opportunities" class="content-section">
+                <div class="section-header">
+                    <div>
+                        <h2>Internal Opportunities</h2>
+                        <p>Current openings from Shopify's internal job board</p>
+                    </div>
+                </div>
+
+                <div class="filters-bar">
+                    <div class="filter-group">
+                        <label>Department</label>
+                        <select id="deptFilter">
+                            <option value="all">All Departments</option>
+                            <option value="support">Support</option>
+                            <option value="engineering">Engineering</option>
+                            <option value="product">Product</option>
+                            <option value="operations">Operations</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Location</label>
+                        <select id="locationFilter">
+                            <option value="all">All Locations</option>
+                            <option value="remote">Remote</option>
+                            <option value="toronto">Toronto</option>
+                            <option value="ottawa">Ottawa</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-secondary" id="refreshJobsBtn">🔄 Refresh Jobs</button>
+                </div>
+
+                <div id="opportunitiesContainer" class="opportunities-list">
+                    <div class="loading-state">
+                        <div class="spinner"></div>
+                        <p>Loading opportunities from Shopify's internal job board...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Progress Section -->
+            <section id="progress" class="content-section">
+                <div class="section-header">
+                    <div>
+                        <h2>My Progress Journey</h2>
+                        <p>Track your achievements and reflect on your growth</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Progress Timeline</h3>
+                    <div id="progressTimeline" style="margin-top: 20px;"></div>
+                </div>
+
+                <div class="progress-overview">
+                    <div class="card">
+                        <h3>Goal Progress Overview</h3>
+                        <div id="progressSummary" style="margin-top: 20px;"></div>
+                    </div>
+
+                    <div class="card milestones">
+                        <h3>Milestones & Achievements</h3>
+                        <div id="milestonesList"></div>
+                    </div>
+                </div>
+
+                <div class="card reflections">
+                    <div class="card-header">
+                        <h3>Reflection Journal</h3>
+                        <button class="btn btn-primary" id="addReflectionBtn">+ Add Reflection</button>
+                    </div>
+                    <div id="reflectionsList"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for Creating/Editing Goals -->
+    <div id="goalModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="goalModalTitle">Create New Goal</h3>
+                <button class="modal-close" onclick="closeGoalModal()">&times;</button>
+            </div>
+            <form id="goalForm">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="goalTitle">Goal Title</label>
+                        <input type="text" id="goalTitle" placeholder="E.g., Master Shopify Payments escalations" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="goalCategory">Category</label>
+                        <select id="goalCategory" required>
+                            <option value="">Select a category</option>
+                            <option value="technical">Technical Skills</option>
+                            <option value="soft-skills">Soft Skills</option>
+                            <option value="product">Product Knowledge</option>
+                            <option value="performance">Performance Metrics</option>
+                            <option value="leadership">Leadership & Mentoring</option>
+                            <option value="cross-functional">Cross-Functional</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="goalDescription">Description</label>
+                        <textarea id="goalDescription" rows="3" placeholder="Describe what you want to achieve..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="goalTargetDate">Target Completion Date</label>
+                        <input type="date" id="goalTargetDate">
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeGoalModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Goal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Milestones -->
+    <div id="milestoneModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📋 Manage Milestones</h3>
+                <button class="modal-close" onclick="closeMilestoneModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="milestone-goal-title">Goal: <strong id="milestoneGoalTitle"></strong></p>
+                
+                <div id="currentMilestones" class="milestones-list"></div>
+                
+                <div class="add-milestone-form" id="milestoneForm">
+                    <div class="form-group">
+                        <label for="milestoneTitle">Add New Milestone</label>
+                        <div class="input-with-button">
+                            <input type="text" id="milestoneTitle" placeholder="E.g., Complete module 1...">
+                            <button type="button" class="btn btn-primary" onclick="addMilestone()">Add</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeMilestoneModal()">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Stuck/Need Help -->
+    <div id="helpModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>💡 Need Goal Ideas?</h3>
+                <button class="modal-close" onclick="closeHelpModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Here are some suggestions to get you started:</p>
+                <div id="goalSuggestions" class="suggestions-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Adding Reflection -->
+    <div id="reflectionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Reflection</h3>
+                <button class="modal-close" onclick="closeReflectionModal()">&times;</button>
+            </div>
+            <form id="reflectionForm">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="reflectionTitle">Reflection Title</label>
+                        <input type="text" id="reflectionTitle" placeholder="E.g., This week's learning..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reflectionContent">What did you learn or accomplish?</label>
+                        <textarea id="reflectionContent" rows="6" placeholder="Share your thoughts, insights, or achievements..." required></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeReflectionModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Reflection</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Help Guide Modal -->
+    <div id="guideModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3>📚 Quick Start Guide</h3>
+                <button class="modal-close" onclick="closeGuideModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h4>Welcome to PD Tracker!</h4>
+                <p>Your personal career development tool designed for Shopify T2 Support. Here's how to get started:</p>
+                
+                <div style="margin-top: 20px;">
+                    <h4>1️⃣ Complete Your Profile</h4>
+                    <p>Navigate to "My Profile" and share information about your role, expertise, and aspirations. The app will generate personalized career path recommendations!</p>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <h4>2️⃣ Assess Your Skills</h4>
+                    <p>Go to "Skills" to rate your proficiency in T2-specific competencies like Payments, Plus, API troubleshooting, and more. Track your growth over time!</p>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <h4>3️⃣ Create Goals with Milestones</h4>
+                    <p>Set development goals and break them into milestones. Check off milestones as you progress - your goal completion is automatically calculated!</p>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <h4>4️⃣ Log Your Learning</h4>
+                    <p>Track courses, certifications, shadowing sessions, and other learning activities. Link them to skills you're developing!</p>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <h4>5️⃣ Reflect & Review</h4>
+                    <p>Add reflections to capture insights and review your progress timeline. Export your data anytime for backup or sharing with your lead!</p>
+                </div>
+
+                <div style="margin-top: 20px; padding: 16px; background: var(--bg-secondary); border-radius: 8px;">
+                    <strong>💡 Pro Tips:</strong>
+                    <ul style="margin-top: 8px; padding-left: 20px;">
+                        <li>Your data is saved automatically in your browser</li>
+                        <li>Use Export/Import to backup or transfer between devices</li>
+                        <li>Press ESC to close any modal</li>
+                        <li>Update your skill assessments monthly to track growth</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Skill Assessment Modal -->
+    <div id="skillAssessmentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>⚡ Skill Assessment</h3>
+                <button class="modal-close" onclick="closeSkillAssessmentModal()">&times;</button>
+            </div>
+            <form id="skillAssessmentForm">
+                <div class="modal-body">
+                    <h4 id="assessmentSkillName"></h4>
+                    <p id="assessmentSkillDescription" class="skill-modal-description"></p>
+                    
+                    <div class="form-group">
+                        <label>How would you rate your current proficiency?</label>
+                        <div class="skill-level-options">
+                            <label class="skill-level-option">
+                                <input type="radio" name="skillLevel" value="1">
+                                <span class="level-card">
+                                    <span class="level-number">1</span>
+                                    <span class="level-name">Beginner</span>
+                                    <span class="level-desc">New to this, learning basics</span>
+                                </span>
+                            </label>
+                            <label class="skill-level-option">
+                                <input type="radio" name="skillLevel" value="2">
+                                <span class="level-card">
+                                    <span class="level-number">2</span>
+                                    <span class="level-name">Developing</span>
+                                    <span class="level-desc">Can handle with guidance</span>
+                                </span>
+                            </label>
+                            <label class="skill-level-option">
+                                <input type="radio" name="skillLevel" value="3">
+                                <span class="level-card">
+                                    <span class="level-number">3</span>
+                                    <span class="level-name">Competent</span>
+                                    <span class="level-desc">Handle independently</span>
+                                </span>
+                            </label>
+                            <label class="skill-level-option">
+                                <input type="radio" name="skillLevel" value="4">
+                                <span class="level-card">
+                                    <span class="level-number">4</span>
+                                    <span class="level-name">Proficient</span>
+                                    <span class="level-desc">Expert, can teach others</span>
+                                </span>
+                            </label>
+                            <label class="skill-level-option">
+                                <input type="radio" name="skillLevel" value="5">
+                                <span class="level-card">
+                                    <span class="level-number">5</span>
+                                    <span class="level-name">Expert</span>
+                                    <span class="level-desc">Go-to resource, deep expertise</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="assessmentNotes">Notes (optional)</label>
+                        <textarea id="assessmentNotes" rows="2" placeholder="Any context about your assessment..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Assessment History</label>
+                        <div id="skillHistory" class="skill-history"></div>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeSkillAssessmentModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Assessment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Learning Entry Modal -->
+    <div id="learningModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📚 Add Learning Entry</h3>
+                <button class="modal-close" onclick="closeLearningModal()">&times;</button>
+            </div>
+            <form id="learningForm">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="learningTitle">Title</label>
+                        <input type="text" id="learningTitle" placeholder="E.g., Plus Support Certification" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="learningType">Type</label>
+                        <select id="learningType" required>
+                            <option value="">Select type</option>
+                            <option value="course">Course / Training Module</option>
+                            <option value="certification">Certification</option>
+                            <option value="article">Article / Documentation</option>
+                            <option value="video">Video / Webinar</option>
+                            <option value="workshop">Workshop / Session</option>
+                            <option value="shadowing">Shadowing / Observation</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="learningSource">Source (optional)</label>
+                        <input type="text" id="learningSource" placeholder="E.g., Shopify Learn, Guru, etc.">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="learningDuration">Duration</label>
+                        <select id="learningDuration">
+                            <option value="">Select duration</option>
+                            <option value="15min">15 minutes</option>
+                            <option value="30min">30 minutes</option>
+                            <option value="1hr">1 hour</option>
+                            <option value="2hr">2 hours</option>
+                            <option value="4hr">4 hours</option>
+                            <option value="8hr">Full day</option>
+                            <option value="multi-day">Multi-day</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="learningNotes">Key Takeaways / Notes</label>
+                        <textarea id="learningNotes" rows="3" placeholder="What did you learn? How will you apply it?"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Related Skills (optional)</label>
+                        <div class="checkbox-grid checkbox-grid-small">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="relatedSkills" value="payments"> Payments
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="relatedSkills" value="plus"> Plus
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="relatedSkills" value="api"> API
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="relatedSkills" value="pos"> POS
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="relatedSkills" value="billing"> Billing
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="relatedSkills" value="escalation"> Escalation
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="relatedSkills" value="coaching"> Coaching
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="relatedSkills" value="other"> Other
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeLearningModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Entry</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Playbook Entry Modal -->
+    <div id="playbookModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3 id="playbookModalTitle">Add to Playbook</h3>
+                <button class="modal-close" onclick="closePlaybookModal()">&times;</button>
+            </div>
+            <form id="playbookForm">
+                <div class="modal-body">
+                    <div class="playbook-type-selector">
+                        <label class="playbook-type-option">
+                            <input type="radio" name="playbookType" value="quick-ref" checked>
+                            <span class="playbook-type-card">
+                                <span class="playbook-type-icon">⚡</span>
+                                <span class="playbook-type-name">Quick Reference</span>
+                                <span class="playbook-type-desc">Save tips, cheat sheets, or solutions</span>
+                            </span>
+                        </label>
+                        <label class="playbook-type-option">
+                            <input type="radio" name="playbookType" value="escalation">
+                            <span class="playbook-type-card">
+                                <span class="playbook-type-icon">🎓</span>
+                                <span class="playbook-type-name">Escalation Log</span>
+                                <span class="playbook-type-desc">Document escalations & learnings</span>
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="playbookTitle">Title</label>
+                        <input type="text" id="playbookTitle" placeholder="E.g., Stripe payout hold troubleshooting" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="playbookTopic">Topic/Area</label>
+                        <select id="playbookTopic" required>
+                            <option value="">Select topic</option>
+                            <option value="payments">Payments</option>
+                            <option value="plus">Plus / Enterprise</option>
+                            <option value="pos">POS / Retail</option>
+                            <option value="billing">Billing & Subscriptions</option>
+                            <option value="shipping">Shipping & Fulfillment</option>
+                            <option value="api">API & Technical</option>
+                            <option value="apps">Apps & Integrations</option>
+                            <option value="markets">Markets / International</option>
+                            <option value="themes">Themes & Customization</option>
+                            <option value="checkout">Checkout</option>
+                            <option value="orders">Orders & Customers</option>
+                            <option value="account">Account & Security</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="playbookTags">Tags (comma separated)</label>
+                        <input type="text" id="playbookTags" placeholder="E.g., edge-case, stripe, payout-hold">
+                    </div>
+
+                    <!-- Quick Reference Fields -->
+                    <div id="quickRefFields">
+                        <div class="form-group">
+                            <label for="playbookContent">Content / Notes</label>
+                            <textarea id="playbookContent" rows="8" placeholder="Document your solution, steps, or key information..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Escalation Fields -->
+                    <div id="escalationFields" style="display: none;">
+                        <div class="form-group">
+                            <label for="escalationIssue">What was the issue?</label>
+                            <textarea id="escalationIssue" rows="3" placeholder="Describe the merchant's issue..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="escalationReason">Why did you escalate?</label>
+                            <textarea id="escalationReason" rows="2" placeholder="What made this require escalation?"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="escalationTeam">Escalated to</label>
+                            <select id="escalationTeam">
+                                <option value="">Select team</option>
+                                <option value="tms">TMS</option>
+                                <option value="payments-specialist">Payments Specialist</option>
+                                <option value="plus-team">Plus Team</option>
+                                <option value="risk">Risk Team</option>
+                                <option value="billing">Billing Team</option>
+                                <option value="engineering">Engineering</option>
+                                <option value="product">Product</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="escalationResolution">What was the resolution?</label>
+                            <textarea id="escalationResolution" rows="3" placeholder="How was it resolved? What was the outcome?"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="escalationLearning">What did you learn? (Key takeaway)</label>
+                            <textarea id="escalationLearning" rows="3" placeholder="What would you do differently next time? What's the key insight?"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="checkbox-label standalone">
+                                <input type="checkbox" id="escalationCouldHandle">
+                                <span>I could handle this myself next time</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closePlaybookModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save to Playbook</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Coachy Goal Modal -->
+    <div id="coachyGoalModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="coachyGoalModalTitle">Add Coachy Goal</h3>
+                <button class="modal-close" onclick="closeCoachyGoalModal()">&times;</button>
+            </div>
+            <form id="coachyGoalForm">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="coachyGoalType">Goal Type</label>
+                        <select id="coachyGoalType" required onchange="app.updateCoachyGoalFields()">
+                            <option value="">Select goal type</option>
+                            <option value="csat">CSAT Score</option>
+                            <option value="aht">Average Handle Time (AHT)</option>
+                            <option value="quality">Quality Score</option>
+                            <option value="productivity">Productivity / Tickets per Hour</option>
+                            <option value="fcr">First Contact Resolution (FCR)</option>
+                            <option value="attendance">Attendance / Schedule Adherence</option>
+                            <option value="escalation-rate">Escalation Rate</option>
+                            <option value="response-time">Response Time</option>
+                            <option value="custom">Custom Goal</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="coachyCustomTitleGroup" style="display: none;">
+                        <label for="coachyCustomTitle">Goal Title</label>
+                        <input type="text" id="coachyCustomTitle" placeholder="Enter custom goal title">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="coachyCurrentValue">Current Value</label>
+                            <input type="text" id="coachyCurrentValue" placeholder="e.g., 92%" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="coachyTargetValue">Target Value</label>
+                            <input type="text" id="coachyTargetValue" placeholder="e.g., 95%" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="coachyTargetDate">Target Date</label>
+                        <input type="date" id="coachyTargetDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="coachyManagerNotes">Manager Notes (optional)</label>
+                        <textarea id="coachyManagerNotes" rows="2" placeholder="Any notes or context from your manager..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="coachyPriority">Priority</label>
+                        <select id="coachyPriority">
+                            <option value="high">High Priority</option>
+                            <option value="medium" selected>Medium Priority</option>
+                            <option value="low">Low Priority</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeCoachyGoalModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Goal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Coachy Tips Modal -->
+    <div id="coachyTipsModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3>💡 Tips to Achieve This Goal</h3>
+                <button class="modal-close" onclick="closeCoachyTipsModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="coachyTipsContent">
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeCoachyTipsModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Strategies Modal -->
+    <div id="strategiesModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3>💡 Tips & Strategies</h3>
+                <button class="modal-close" onclick="closeStrategiesModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="strategiesContent">
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeStrategiesModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Modal -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h3 id="confirmTitle">Confirm</h3>
+                <button class="modal-close" onclick="closeConfirmModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="confirmMessage"></p>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" id="confirmNoBtn">Cancel</button>
+                <button type="button" class="btn btn-primary" id="confirmYesBtn">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Prompt Modal -->
+    <div id="promptModal" class="modal">
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h3 id="promptTitle">Input</h3>
+                <button class="modal-close" onclick="closePromptModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="promptMessage"></p>
+                <div class="form-group">
+                    <input type="text" id="promptInput" placeholder="">
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" id="promptCancelBtn">Cancel</button>
+                <button type="button" class="btn btn-primary" id="promptSubmitBtn">Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="demo-data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
