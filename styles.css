@@ -2235,6 +2235,151 @@ h1, h2, h3, h4, h5, h6 {
     margin-bottom: 0;
 }
 
+/* ==========================================
+   OPPORTUNITIES HUB
+   ========================================== */
+
+.opportunities-hub {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.ashby-link-card {
+    background: var(--bg-glass-strong);
+    backdrop-filter: var(--blur-md);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.ashby-link-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.ashby-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+}
+
+.ashby-link-card h3 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+}
+
+.ashby-link-card p {
+    color: var(--text-secondary);
+    font-size: 15px;
+    margin-bottom: 24px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.btn-large {
+    padding: 16px 32px;
+    font-size: 16px;
+}
+
+.opportunities-tips {
+    background: var(--bg-glass);
+    backdrop-filter: var(--blur-sm);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+}
+
+.opportunities-tips h4 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--text-primary);
+}
+
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.tip-card {
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    transition: all 0.3s ease;
+}
+
+.tip-card:hover {
+    background: rgba(255, 255, 255, 0.7);
+    transform: translateY(-2px);
+}
+
+.tip-icon {
+    font-size: 24px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.tip-card h5 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--text-primary);
+}
+
+.tip-card p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin: 0;
+}
+
+.career-paths-quick {
+    background: var(--bg-glass);
+    backdrop-filter: var(--blur-sm);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+}
+
+.career-paths-quick h4 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--text-primary);
+}
+
+.paths-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.path-chip {
+    padding: 8px 16px;
+    background: var(--gradient-primary);
+    color: white;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.paths-cta {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.paths-cta strong {
+    color: var(--primary-color);
+}
+
 /* Form Row for side-by-side inputs */
 .form-row {
     display: grid;

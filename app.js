@@ -3254,105 +3254,65 @@ class DevCompass {
     // ==========================================
 
     async loadJobOpportunities() {
-        const container = document.getElementById('opportunitiesContainer');
-        container.innerHTML = `
-            <div class="loading-state">
-                <div class="spinner"></div>
-                <p>Loading opportunities from Shopify's internal job board...</p>
-            </div>
-        `;
-
-        setTimeout(() => {
-            this.displayJobOpportunities();
-        }, 1500);
+        this.displayJobOpportunities();
     }
 
     displayJobOpportunities() {
         const container = document.getElementById('opportunitiesContainer');
         
-        const jobs = [
-            {
-                title: 'Senior Support Advisor - Payments',
-                department: 'Support',
-                location: 'Remote',
-                type: 'Full-time',
-                description: 'We\'re looking for experienced support advisors to join our Payments team and help merchants navigate complex payment scenarios.',
-                posted: '2 days ago',
-                url: 'https://app.ashbyhq.com/internal/job-board'
-            },
-            {
-                title: 'Support Operations Specialist',
-                department: 'Operations',
-                location: 'Toronto, ON',
-                type: 'Full-time',
-                description: 'Drive operational excellence and process improvements across our global support organization.',
-                posted: '1 week ago',
-                url: 'https://app.ashbyhq.com/internal/job-board'
-            },
-            {
-                title: 'Technical Support Engineer',
-                department: 'Support',
-                location: 'Remote',
-                type: 'Full-time',
-                description: 'Join our technical support team to solve complex API and integration challenges for merchants.',
-                posted: '3 days ago',
-                url: 'https://app.ashbyhq.com/internal/job-board'
-            },
-            {
-                title: 'Support Team Lead',
-                department: 'Support',
-                location: 'Ottawa, ON',
-                type: 'Full-time',
-                description: 'Lead a team of support advisors while continuing to deliver exceptional merchant experiences.',
-                posted: '5 days ago',
-                url: 'https://app.ashbyhq.com/internal/job-board'
-            }
-        ];
-
-        container.innerHTML = '';
-        
-        if (jobs.length === 0) {
-            container.innerHTML = `
-                <div class="empty-state">
-                    <div class="empty-icon">💼</div>
-                    <h3>No opportunities found</h3>
-                    <p>Check back later or adjust your filters.</p>
+        container.innerHTML = `
+            <div class="opportunities-hub">
+                <div class="ashby-link-card">
+                    <div class="ashby-icon">🚀</div>
+                    <h3>Shopify Internal Job Board</h3>
+                    <p>Browse current internal opportunities on Ashby. Find roles in Support, Operations, Engineering, and more.</p>
+                    <a href="https://app.ashbyhq.com/internal/job-board" target="_blank" class="btn btn-primary btn-large">
+                        Open Ashby Job Board →
+                    </a>
                 </div>
-            `;
-            return;
-        }
 
-        jobs.forEach(job => {
-            const jobCard = document.createElement('div');
-            jobCard.className = 'job-card';
-            jobCard.innerHTML = `
-                <h4>${this.sanitize(job.title)}</h4>
-                <div class="job-meta">
-                    <span>📍 ${this.sanitize(job.location)}</span>
-                    <span>🏢 ${this.sanitize(job.department)}</span>
-                    <span>⏰ ${this.sanitize(job.posted)}</span>
+                <div class="opportunities-tips">
+                    <h4>💡 Tips for Internal Moves</h4>
+                    <div class="tips-grid">
+                        <div class="tip-card">
+                            <span class="tip-icon">📋</span>
+                            <h5>Update Your Profile</h5>
+                            <p>Keep your PD Tracker profile current - it helps you articulate your skills and growth.</p>
+                        </div>
+                        <div class="tip-card">
+                            <span class="tip-icon">💬</span>
+                            <h5>Talk to Your Manager</h5>
+                            <p>Let them know your interests early. They can help connect you with opportunities.</p>
+                        </div>
+                        <div class="tip-card">
+                            <span class="tip-icon">🤝</span>
+                            <h5>Network Internally</h5>
+                            <p>Shadow other teams, join cross-functional projects, and attend internal events.</p>
+                        </div>
+                        <div class="tip-card">
+                            <span class="tip-icon">📚</span>
+                            <h5>Build Your Skills</h5>
+                            <p>Use your Learning Log to track courses and certifications that align with your goals.</p>
+                        </div>
+                    </div>
                 </div>
-                <p class="job-description">${this.sanitize(job.description)}</p>
-                <div class="job-actions">
-                    <a href="${this.sanitize(job.url)}" target="_blank" class="btn btn-primary">View on Ashby</a>
-                    <button class="btn btn-secondary" onclick="app.saveJob('${this.sanitize(job.title)}')">Save for Later</button>
-                </div>
-            `;
-            container.appendChild(jobCard);
-        });
 
-        const note = document.createElement('div');
-        note.className = 'card';
-        note.style.background = 'var(--bg-secondary)';
-        note.style.marginTop = '24px';
-        note.innerHTML = `
-            <p style="margin: 0; color: var(--text-secondary);">
-                <strong>Note:</strong> These are sample opportunities. The full version will integrate with 
-                <a href="https://app.ashbyhq.com/internal/job-board" target="_blank" style="color: var(--primary-color);">Shopify's internal job board</a> 
-                to display live postings.
-            </p>
+                <div class="career-paths-quick">
+                    <h4>🎯 Popular Internal Paths from Support</h4>
+                    <div class="paths-chips">
+                        <span class="path-chip">TMS Analyst</span>
+                        <span class="path-chip">Support Operations</span>
+                        <span class="path-chip">Technical Support Engineer</span>
+                        <span class="path-chip">Team Lead</span>
+                        <span class="path-chip">Quality Analyst</span>
+                        <span class="path-chip">Training & Enablement</span>
+                        <span class="path-chip">Product Support</span>
+                        <span class="path-chip">Merchant Success</span>
+                    </div>
+                    <p class="paths-cta">Explore the <strong>Explore Paths</strong> section for detailed career trajectories!</p>
+                </div>
+            </div>
         `;
-        container.appendChild(note);
     }
 
     saveJob(jobTitle) {
